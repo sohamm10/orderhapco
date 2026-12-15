@@ -40,10 +40,12 @@ const Store = {
   section(id) { return this.sections.find(s => s.id === id); },
 };
 
-function setTheme(k) {
-  if (!THEMES[k]) k = "apothecary";
+const DEFAULT_THEME = "typewriter";
+// save = false shows a theme without remembering it (this browser shares the choice with the Medicine Inventory page)
+function setTheme(k, save = true) {
+  if (!THEMES[k]) k = DEFAULT_THEME;
   document.body.dataset.theme = k;
-  localStorage.setItem("medTheme", k);
+  if (save) localStorage.setItem("medTheme", k);
   const sel = document.getElementById("theme");
   if (sel) sel.value = k;
 }
@@ -51,7 +53,7 @@ function initThemes() {
   const sel = document.getElementById("theme");
   sel.innerHTML = Object.entries(THEMES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
   sel.onchange = () => setTheme(sel.value);
-  setTheme(localStorage.getItem("medTheme") || "apothecary");
+  setTheme(localStorage.getItem("medTheme"), false);
   document.addEventListener("keydown", e => {
     const typing = ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName);
     if ((e.key === "t" || e.key === "T") && !typing && !e.ctrlKey && !e.metaKey) {
