@@ -470,3 +470,6 @@ tfoot td { border-top: 2px solid var(--ink); border-bottom: none; font-family: v
   #results th { font-size: .85rem; }
   #results .qty { padding-left: 2px; }
 }
+
+/* Victorian Apothecary only: larger 50 millesimal labels (0/2 – 0/15), as this font has small numerals */
+[data-theme=apothecary] .badge.lm-range { font-size: .95rem; }

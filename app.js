@@ -73,7 +73,7 @@ function hl(name, terms) {
 }
 const badge = (p) => `<span class="badge ${potClass(p)}">${esc(p)}</span>`;
 // 50 millesimal medicines show their range; the others show each potency
-const badges = (r) => (r.range ? `<span class="badge mid">${esc(r.range)}</span>` : r.potencies.map(badge).join(" ")) +
+const badges = (r) => (r.range ? `<span class="badge mid lm-range">${esc(r.range)}</span>` : r.potencies.map(badge).join(" ")) +
   (r.note ? ` <span class="pot-note">${esc(r.note)}</span>` : "");
 const listTag = l => `<span class="list-tag ${l}">${esc(Store.section(l).short)}</span>`;
 const phials = n => `${n} phial${n === 1 ? "" : "s"}`;
