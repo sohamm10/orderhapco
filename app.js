@@ -76,9 +76,14 @@ const badge = (p) => `<span class="badge ${potClass(p)}">${esc(p)}</span>`;
 const badges = (r) => (r.range ? `<span class="badge mid lm-range">${esc(r.range)}</span>` : r.potencies.map(badge).join(" ")) +
   (r.note ? ` <span class="pot-note">${esc(r.note)}</span>` : "");
 const listTag = l => `<span class="list-tag ${l}">${esc(Store.section(l).short)}</span>`;
-// Medicines come in phials, ointments in tubes
+// Medicines come in phials, ointments in tubes; books, forms and chests are counted as themselves
 const unitOf = r => Store.section(r.list).unit || "phial";
 const amount = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"}`;
+// Column headings: a section can name its own; a mix of medicines and other goods gets general ones
+const headsFor = rows => {
+  const h = new Set(rows.map(r => (Store.section(r.list).heads || ["Medicine", "Potency"]).join("|")));
+  return h.size === 1 ? [...h][0].split("|") : ["Item", "Details"];
+};
 const totalLabel = rows => { const u = new Set(rows.map(unitOf)); return u.size === 1 ? `Total ${[...u][0]}s` : "Total"; };
 const sum = rows => rows.reduce((t, r) => t + r.total, 0);
 // Typing a search looks through ALL sections at once; tabs are for browsing
@@ -91,27 +96,28 @@ function render() {
   const sec = Store.section(state.tab);
   $("supply").innerHTML = searching ? "" : esc(sec.supply) + (sec.each ? ` <small>(${esc(sec.each)})</small>` : "");
   $("status").textContent = searching
-    ? `Found ${rows.length} across all sections — ` + Store.sections.map(s => `${rows.filter(r => r.list === s.id).length} in ${s.short}`).join(", ")
-    : `Showing ${rows.length} of ${sec.medicines.length} medicines — ${amount(sum(rows), sec.unit || "phial")}`;
+    ? `Found ${rows.length} across all sections${rows.length ? " — " : ""}` + Store.sections.map(s => [rows.filter(r => r.list === s.id).length, s.short]).filter(([n]) => n).map(([n, s]) => `${n} in ${s}`).join(", ")
+    : `Showing ${rows.length} of ${sec.medicines.length} ${sec.noun || "medicines"} — ${amount(sum(rows), sec.unit || "phial")}`;
   document.querySelector(".tabs").classList.toggle("muted-tabs", searching);
   renderSuggest(rows, terms);
   const res = $("results");
-  if (!rows.length) { res.innerHTML = `<div class="empty">No remedy found in this order.</div>`; return; }
+  if (!rows.length) { res.innerHTML = `<div class="empty">Nothing found in this order.</div>`; return; }
   if (state.view === "cards") {
     res.innerHTML = `<div class="cards">${rows.map(r => `
       <div class="card"><div class="card-name">${hl(r.name, terms)}</div>${badges(r)}
       <span class="qty">${amount(r.total, unitOf(r))}</span>${searching ? listTag(r.list) : ""}</div>`).join("")}</div>`;
     return;
   }
+  const [h1, h2] = headsFor(rows);
   const foot = (cols) => `<tfoot><tr><td></td><td>${totalLabel(rows)}</td>${(cols > 1 ? '<td class="sec-col"></td>' : "") + "<td></td>"}<td class="qty">${sum(rows)}</td></tr></tfoot>`;
   if (state.view === "grouped") {
     const g = new Map();
     rows.forEach(r => { if (!g.has(r.name)) g.set(r.name, []); g.get(r.name).push(r); });
-    res.innerHTML = `<table><thead><tr><th>#</th><th>Medicine</th><th>Potencies ordered</th><th class="qty">Total</th></tr></thead><tbody>${
+    res.innerHTML = `<table><thead><tr><th>#</th><th>${h1}</th><th>${h2 === "Potency" ? "Potencies ordered" : h2}</th><th class="qty">Total</th></tr></thead><tbody>${
       [...g].map(([name, rs], i) => `<tr><td>${i + 1}</td><td>${hl(name, terms)}</td><td>${
         rs.map(badges).join(" ")}</td><td class="qty">${sum(rs)}</td></tr>`).join("")}</tbody>${foot(1)}</table>`;
   } else {
-    res.innerHTML = `<table><thead><tr><th>#</th><th>Medicine</th><th>Potency</th>${searching ? '<th class="sec-col">Section</th>' : ""}<th class="qty">Total</th></tr></thead><tbody>${
+    res.innerHTML = `<table><thead><tr><th>#</th><th>${h1}</th><th>${h2}</th>${searching ? '<th class="sec-col">Section</th>' : ""}<th class="qty">Total</th></tr></thead><tbody>${
       rows.map(r => `<tr><td>${r.no}</td><td>${hl(r.name, terms)}${searching ? `<div class="sec-under">${listTag(r.list)}</div>` : ""}</td><td>${badges(r)}</td>${
         searching ? `<td class="sec-col">${listTag(r.list)}</td>` : ""}<td class="qty">${r.total}</td></tr>`).join("")}</tbody>${foot(searching ? 2 : 1)}</table>`;
   }

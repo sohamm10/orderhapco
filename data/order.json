@@ -142,5 +142,32 @@
   {"no": 1, "name": "Arnica", "potencies": [], "total": 2, "note": "15 g tube"},
   {"no": 2, "name": "Calendula", "potencies": [], "total": 2, "note": "15 g tube"},
   {"no": 3, "name": "Cantharis", "potencies": [], "total": 1, "note": "15 g tube"}
+ ]},
+{"id": "books", "title": "Books", "short": "Books", "supply": "Books in English and Bengali", "unit": "book", "noun": "titles", "heads": ["Book", "Author"],
+ "medicines": [
+  {"no": 1, "name": "Children’s Types", "potencies": [], "total": 1, "note": "Borland, Douglas M. · English", "alsoWritten": "Childrens Types, Borland Douglas M., English"},
+  {"no": 2, "name": "Pneumonias", "potencies": [], "total": 1, "note": "Borland, Douglas M. · English", "alsoWritten": "Borland Douglas M., English"},
+  {"no": 3, "name": "Art of Case Taking and Practical Repertorisation in Homoeopathy (How to Use Repertory)", "potencies": [], "total": 1, "note": "Patel, R. P. · English", "alsoWritten": "Patel R. P., English"},
+  {"no": 4, "name": "Ousadh Parichaya", "potencies": [], "total": 2, "note": "Bandopadhyay, Narendranath · Bengali", "alsoWritten": "Bandopadhyay Narendranath, Bengali"},
+  {"no": 5, "name": "Amar Trish Batsarer Abhijnata", "potencies": [], "total": 1, "note": "Biswas, Radharaman · Bengali", "alsoWritten": "Biswas Radharaman, Bengali"},
+  {"no": 6, "name": "Ousadher Kriyakal O Sambandha", "potencies": [], "total": 1, "note": "Biswas, Radharaman · Bengali", "alsoWritten": "Biswas Radharaman, Bengali"},
+  {"no": 7, "name": "Ousadher Manolakshan O Materia Medica", "potencies": [], "total": 1, "note": "Biswas, Radharaman · Bengali", "alsoWritten": "Biswas Radharaman, Bengali"},
+  {"no": 8, "name": "Pocket Materia Medica", "potencies": [], "total": 1, "note": "Biswas, Radharaman · Bengali", "alsoWritten": "Biswas Radharaman, Bengali"},
+  {"no": 9, "name": "Homoeopathic Chikitsa, 1st & 2nd Part", "potencies": [], "total": 1, "note": "Ghatak, Nilmoni · Bengali", "alsoWritten": "Ghatak Nilmoni, Bengali"},
+  {"no": 10, "name": "Homoeopathic Darshan Gabeshana", "potencies": [], "total": 1, "note": "Ghatak, Nilmoni · Bengali", "alsoWritten": "Ghatak Nilmoni, Bengali"},
+  {"no": 11, "name": "Homoeopathic Materia Medica, 1st, 2nd & 3rd Part", "potencies": [], "total": 1, "note": "Ghatak, Nilmoni · Bengali", "alsoWritten": "Ghatak Nilmoni, Bengali"},
+  {"no": 12, "name": "Prachin Peerhar Karan O Tahar Chikitsa", "potencies": [], "total": 1, "note": "Ghatak, Nilmoni · Bengali", "alsoWritten": "Ghatak Nilmoni, Bengali"},
+  {"no": 13, "name": "Comparative Materia Medica", "potencies": [], "total": 1, "note": "Ghosh, N. C. · Bengali", "alsoWritten": "Ghosh N. C., Bengali"},
+  {"no": 14, "name": "Homoeopathic Practitioner’s Guide", "potencies": [], "total": 1, "note": "Ghosh, N. C. · Bengali", "alsoWritten": "Ghosh N. C., Bengali"}
+ ]},
+{"id": "forms", "title": "Forms", "short": "Forms", "supply": "Case-taking forms", "unit": "form", "noun": "forms", "heads": ["Form", "Publisher"],
+ "medicines": [
+  {"no": 1, "name": "Case-taking form, English–Bengali", "potencies": [], "total": 1, "note": "H.P. Co", "alsoWritten": "HPCO, Hahnemann Publishing Co."},
+  {"no": 2, "name": "Case-taking form, English–Hindi", "potencies": [], "total": 1, "note": "H.P. Co", "alsoWritten": "HPCO, Hahnemann Publishing Co."},
+  {"no": 3, "name": "Roglakshan Sangraher Chhak (Bengali–English)", "potencies": [], "total": 1, "note": "Hahnemann Publishing Co.", "alsoWritten": "HPCO, Hahnemann Publishing Co."}
+ ]},
+{"id": "chest", "title": "Wooden Chest", "short": "Wooden Chest", "supply": "Empty wooden chests", "unit": "chest", "noun": "items", "heads": ["Item", "Size"],
+ "medicines": [
+  {"no": 1, "name": "Empty wooden chest", "potencies": [], "total": 3, "note": "150 × 5 ml phials"}
  ]}
 ]}
