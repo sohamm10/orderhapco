@@ -21,6 +21,7 @@ function potRank(p) {
   p = normPot(p);
   const lm = /^0\/(\d+)$/.exec(p); if (lm) return +lm[1] / 1000;
   if (p === "CM") return 100000;
+  const x = /^(\d+)X$/.exec(p); if (x) return +x[1] - 0.5; // 3X sits just below 3
   const m = /^(\d+)(M)?$/.exec(p);
   return m ? +m[1] * (m[2] ? 1000 : 1) : 1e9;
 }

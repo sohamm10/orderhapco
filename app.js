@@ -76,7 +76,10 @@ const badge = (p) => `<span class="badge ${potClass(p)}">${esc(p)}</span>`;
 const badges = (r) => (r.range ? `<span class="badge mid lm-range">${esc(r.range)}</span>` : r.potencies.map(badge).join(" ")) +
   (r.note ? ` <span class="pot-note">${esc(r.note)}</span>` : "");
 const listTag = l => `<span class="list-tag ${l}">${esc(Store.section(l).short)}</span>`;
-const phials = n => `${n} phial${n === 1 ? "" : "s"}`;
+// Medicines come in phials, ointments in tubes
+const unitOf = r => Store.section(r.list).unit || "phial";
+const amount = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"}`;
+const totalLabel = rows => { const u = new Set(rows.map(unitOf)); return u.size === 1 ? `Total ${[...u][0]}s` : "Total"; };
 const sum = rows => rows.reduce((t, r) => t + r.total, 0);
 // Typing a search looks through ALL sections at once; tabs are for browsing
 const allLists = () => state.both || state.q.trim() !== "";
@@ -89,7 +92,7 @@ function render() {
   $("supply").innerHTML = searching ? "" : esc(sec.supply) + (sec.each ? ` <small>(${esc(sec.each)})</small>` : "");
   $("status").textContent = searching
     ? `Found ${rows.length} across all sections — ` + Store.sections.map(s => `${rows.filter(r => r.list === s.id).length} in ${s.short}`).join(", ")
-    : `Showing ${rows.length} of ${sec.medicines.length} medicines — ${phials(sum(rows))}`;
+    : `Showing ${rows.length} of ${sec.medicines.length} medicines — ${amount(sum(rows), sec.unit || "phial")}`;
   document.querySelector(".tabs").classList.toggle("muted-tabs", searching);
   renderSuggest(rows, terms);
   const res = $("results");
@@ -97,10 +100,10 @@ function render() {
   if (state.view === "cards") {
     res.innerHTML = `<div class="cards">${rows.map(r => `
       <div class="card"><div class="card-name">${hl(r.name, terms)}</div>${badges(r)}
-      <span class="qty">${phials(r.total)}</span>${searching ? listTag(r.list) : ""}</div>`).join("")}</div>`;
+      <span class="qty">${amount(r.total, unitOf(r))}</span>${searching ? listTag(r.list) : ""}</div>`).join("")}</div>`;
     return;
   }
-  const foot = (cols) => `<tfoot><tr><td></td><td>Total phials</td>${(cols > 1 ? '<td class="sec-col"></td>' : "") + "<td></td>"}<td class="qty">${sum(rows)}</td></tr></tfoot>`;
+  const foot = (cols) => `<tfoot><tr><td></td><td>${totalLabel(rows)}</td>${(cols > 1 ? '<td class="sec-col"></td>' : "") + "<td></td>"}<td class="qty">${sum(rows)}</td></tr></tfoot>`;
   if (state.view === "grouped") {
     const g = new Map();
     rows.forEach(r => { if (!g.has(r.name)) g.set(r.name, []); g.get(r.name).push(r); });

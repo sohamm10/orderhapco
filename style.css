@@ -27,7 +27,7 @@ select, input[type=search], .btn, .chip, .letter, .tab {
 }
 select { padding: 5px 8px; font-size: .9rem; }
 
-.tabs { display: flex; gap: 8px; justify-content: center; margin: 20px 0 14px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 20px 0 14px; }
 .tab { padding: 10px 26px; font-size: 1.1rem; cursor: pointer; font-family: var(--head); box-shadow: var(--shadow); }
 .tab.active { background: var(--accent); color: var(--card); border-color: var(--accent); }
 .tab span { font-size: .8rem; opacity: .8; }
